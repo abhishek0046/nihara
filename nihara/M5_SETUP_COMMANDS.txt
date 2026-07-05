@@ -1,0 +1,42 @@
+# 🖥️ NEW M5 MAC DEVELOPER SETUP COMMANDS
+# Copy and paste these blocks directly into the Terminal on your new M5 desktop.
+
+# ── 1. INSTALL COMPILER TOOLS ──────────────────────────────────────────
+# Run this first. Click "Install" on the screen popup and wait for completion.
+xcode-select --install
+
+
+# ── 2. INSTALL HOMEBREW (PACKAGE MANAGER) ──────────────────────────────
+# Paste this command. Type your Mac password when prompted (keys won't show).
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# AFTER the above finishes, run these two commands to activate "brew" in your terminal:
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Verify it works (should output version number):
+brew --version
+
+
+# ── 3. INSTALL FLUTTER SDK & COCOAPODS ───────────────────────────────
+# Installs Flutter and CocoaPods natively on Apple Silicon M5.
+brew install --cask flutter
+brew install cocoapods
+
+
+# ── 4. CONNECT XCODE DEVELOPER TOOLS ──────────────────────────────────
+# Paste these three commands (enter Mac password when prompted):
+sudo xcodebuild -license accept
+sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -runFirstLaunch
+
+
+# ── 5. RUN DIAGNOSTIC CHECKUP ────────────────────────────────────────
+# Check if your setup is clean and active:
+flutter doctor
+
+
+# ── 6. RUN THE NIHARA APPLICATION ────────────────────────────────────
+# Replace with the path to your AirDropped folder:
+# cd /Users/abhishekmac/Desktop/nihara/nihara
+# flutter run -d macos
